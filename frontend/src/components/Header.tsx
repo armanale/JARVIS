@@ -56,6 +56,8 @@ function StatusPill({
   );
 }
 
+const readStatus = (service: { status?: string } | null | undefined) => service?.status || "offline";
+
 export function Header({ health, loading, onRefresh }: Props) {
   return (
     <header className="glass-card rounded-2xl px-5 py-3.5 flex flex-wrap items-center justify-between gap-3 shadow-soft">
@@ -72,19 +74,19 @@ export function Header({ health, loading, onRefresh }: Props) {
       <div className="flex flex-wrap items-center gap-2">
         <StatusPill
           label="API"
-          status={health?.backend?.status ?? "offline"}
+          status={readStatus(health?.backend)}
           detail={health?.backend?.service}
           icon={Activity}
         />
         <StatusPill
           label="Gemini"
-          status={health?.gemini?.status ?? health?.ai?.status ?? "offline"}
+          status={readStatus(health?.gemini) !== "offline" ? readStatus(health?.gemini) : readStatus(health?.ai)}
           detail={health?.gemini?.detail ?? health?.ai?.detail}
           icon={Cpu}
         />
         <StatusPill
           label="Database"
-          status={health?.sqlite?.status ?? "offline"}
+          status={readStatus(health?.sqlite)}
           displayText={
             health?.sqlite?.status === "connected"
               ? "Connected — Local SQLite"
@@ -97,7 +99,7 @@ export function Header({ health, loading, onRefresh }: Props) {
         />
         <StatusPill
           label="WhatsApp"
-          status={health?.whatsapp?.status ?? "offline"}
+          status={readStatus(health?.whatsapp)}
           detail={health?.whatsapp?.detail}
           icon={MessageCircle}
         />

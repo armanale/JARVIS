@@ -22,8 +22,9 @@ function StatusPill({
   optional?: boolean;
   icon: any;
 }) {
-  const isOk = status === "connected" || status === "online" || status === "configured";
-  const isPending = status === "qr_ready" || status === "connecting";
+  const safeStatus = typeof status === "string" ? status : "offline";
+  const isOk = safeStatus === "connected" || safeStatus === "online" || safeStatus === "configured";
+  const isPending = safeStatus === "qr_ready" || safeStatus === "connecting";
 
   const badgeStyle = isOk
     ? "bg-sky-50 text-sky-700 border-sky-200"
@@ -43,14 +44,14 @@ function StatusPill({
 
   return (
     <div
-      title={detail || status}
+      title={detail || safeStatus}
       className={`flex items-center gap-2 px-3 py-1.5 rounded-full border text-xs font-medium transition ${badgeStyle}`}
     >
       <Icon className="w-3.5 h-3.5" />
       <span>{label}:</span>
       <span className="inline-flex items-center gap-1.5 capitalize">
         <span className={`w-2 h-2 rounded-full ${dotStyle}`} />
-        {displayText || status.replace("_", " ")}
+        {displayText || safeStatus.replace("_", " ")}
       </span>
     </div>
   );

@@ -42,9 +42,9 @@ export function WorkflowsPanel() {
   const load = async () => {
     try {
       const [wfData, schedData] = await Promise.all([listWorkflowsApi(), listSchedulesApi()]);
-      setWorkflows(wfData.workflows || []);
+      setWorkflows(Array.isArray(wfData?.workflows) ? wfData.workflows.filter((wf: any) => wf && typeof wf === "object") : []);
       if (wfData.stats) setStats(wfData.stats);
-      setSchedules(schedData || []);
+      setSchedules(Array.isArray(schedData) ? schedData.filter((item: any) => item && typeof item === "object") : []);
     } catch {
       // handled gracefully
     }
@@ -252,9 +252,9 @@ export function WorkflowsPanel() {
                   </div>
                   <div className="flex items-center gap-2">
                     <span className="px-2.5 py-1 rounded-full text-xs font-semibold capitalize bg-sky-50 text-sky-700 border border-sky-200">
-                      {wf.status.replace("_", " ")}
+                      {String(wf?.status ?? "unknown").replace("_", " ")}
                     </span>
-                    {(wf.status === "running" || wf.status === "awaiting_approval") && (
+                    {(wf?.status === "running" || wf?.status === "awaiting_approval") && (
                       <button
                         onClick={() => cancelWorkflowApi(wf.id).then(load)}
                         className="px-2.5 py-1 rounded-lg bg-rose-50 text-rose-700 border border-rose-200 text-xs font-medium flex items-center gap-1"
@@ -283,15 +283,15 @@ export function WorkflowsPanel() {
                 )}
 
                 <div className="space-y-2">
-                  {(wf.steps || []).map((st: any) => (
+                  {(Array.isArray(wf?.steps) ? wf.steps : []).filter((st: any) => st && typeof st === "object").map((st: any) => (
                     <div
                       key={st.step}
                       className="p-2.5 rounded-xl bg-white border border-sky-100 flex items-start justify-between gap-3 text-xs"
                     >
                       <div className="flex items-start gap-2">
-                        {st.status === "completed" ? (
+                        {st?.status === "completed" ? (
                           <CheckCircle2 className="w-4 h-4 text-sky-600 shrink-0 mt-0.5" />
-                        ) : st.status === "running" ? (
+                        ) : st?.status === "running" ? (
                           <Clock className="w-4 h-4 text-violet-600 animate-spin shrink-0 mt-0.5" />
                         ) : (
                           <Clock className="w-4 h-4 text-slate-400 shrink-0 mt-0.5" />
@@ -303,7 +303,7 @@ export function WorkflowsPanel() {
                           <span className="text-slate-700">{st.action}</span>
                         </div>
                       </div>
-                      <span className="capitalize text-slate-400 shrink-0">{st.status}</span>
+                      <span className="capitalize text-slate-400 shrink-0">{st?.status ?? "unknown"}</span>
                     </div>
                   ))}
                 </div>

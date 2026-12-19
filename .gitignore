@@ -1,0 +1,47 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+
+# Node
+node_modules/
+dist/
+build/
+.expo/
+.expo-shared/
+
+# Environment & Secrets
+.env
+.env.local
+.env.*.local
+mobile/.env
+*.pem
+*.key
+
+# Local Databases & Logs
+*.db
+*.sqlite
+*.sqlite3
+*.log
+logs/
+
+# WhatsApp Baileys Auth & Media
+whatsapp-service/auth_info_baileys/
+whatsapp-service/sessions/
+
+# Generated Documents & Uploads
+backend/generated_docs/
+backend/uploads/
+generated_docs/
+tmp/
+*.timestamp-*.mjs
+mobile/
+
+# IDE & OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

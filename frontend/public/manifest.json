@@ -1,0 +1,10 @@
+{
+  "name": "JARVIS — Autonomous AI Personal Assistant",
+  "short_name": "JARVIS",
+  "description": "Your Personal AI. Your Digital Workforce.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#F8FAFC",
+  "theme_color": "#0284C7",
+  "icons": []
+}

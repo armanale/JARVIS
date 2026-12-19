@@ -1,0 +1,45 @@
+services:
+  backend:
+    build: ./backend
+    restart: unless-stopped
+    env_file: .env
+    ports:
+      - "8000:8000"
+    environment:
+      - WHATSAPP_SERVICE_URL=http://whatsapp-service:3001
+      - WHATSAPP_WS_URL=ws://whatsapp-service:3001
+    volumes:
+      - jarvis_data:/app
+      - jarvis_docs:/app/generated_docs
+      - jarvis_uploads:/app/uploads
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/api/health')"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  whatsapp-service:
+    build: ./whatsapp-service
+    restart: unless-stopped
+    env_file: .env
+    ports:
+      - "3001:3001"
+    environment:
+      - BACKEND_URL=http://backend:8000
+    volumes:
+      - wa_auth:/app/auth_info_baileys
+      - jarvis_docs:/backend/generated_docs
+
+  frontend:
+    build: ./frontend
+    restart: unless-stopped
+    ports:
+      - "80:80"
+    depends_on:
+      - backend
+
+volumes:
+  jarvis_data:
+  jarvis_docs:
+  jarvis_uploads:
+  wa_auth:

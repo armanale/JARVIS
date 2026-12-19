@@ -1,0 +1,41 @@
+services:
+  - type: web
+    name: jarvis-backend
+    runtime: python
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/health
+    envVars:
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: GEMINI_MODEL
+        value: gemini-3.5-flash-lite
+      - key: JWT_SECRET_KEY
+        generateValue: true
+      - key: FRONTEND_URL
+        sync: false
+      - key: WHATSAPP_SERVICE_URL
+        sync: false
+      - key: TIMEZONE
+        value: Asia/Karachi
+    disk:
+      name: jarvis-backend-data
+      mountPath: /opt/render/project/src/backend
+      sizeGB: 1
+
+  - type: web
+    name: jarvis-whatsapp-bridge
+    runtime: node
+    rootDir: whatsapp-service
+    buildCommand: npm install && npm run build
+    startCommand: npm start
+    envVars:
+      - key: PORT
+        value: 3001
+      - key: BACKEND_URL
+        sync: false
+    disk:
+      name: jarvis-wa-auth
+      mountPath: /opt/render/project/src/whatsapp-service/auth_info_baileys
+      sizeGB: 1

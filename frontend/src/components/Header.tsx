@@ -72,8 +72,8 @@ export function Header({ health, loading, onRefresh }: Props) {
       <div className="flex flex-wrap items-center gap-2">
         <StatusPill
           label="API"
-          status={health?.backend.status ?? "offline"}
-          detail={health?.backend.service}
+          status={health?.backend?.status ?? "offline"}
+          detail={health?.backend?.service}
           icon={Activity}
         />
         <StatusPill
@@ -97,8 +97,8 @@ export function Header({ health, loading, onRefresh }: Props) {
         />
         <StatusPill
           label="WhatsApp"
-          status={health?.whatsapp.status ?? "offline"}
-          detail={health?.whatsapp.detail}
+          status={health?.whatsapp?.status ?? "offline"}
+          detail={health?.whatsapp?.detail}
           icon={MessageCircle}
         />
         <button
